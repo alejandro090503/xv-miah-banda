@@ -13,6 +13,8 @@ const TXT = {
     regalo: "Tu presencia es nuestro regalo",
     buzon: "Si deseas tener un detalle conmigo, el día del evento habrá un buzón para recibir tu sobre.",
     aria: "Sobre de regalo",
+    amazon: "Ver mi lista de regalos",
+    amazonSub: "También puedes elegir un regalo en",
   },
   en: {
     eyebrow: "Gift registry",
@@ -22,6 +24,8 @@ const TXT = {
     regalo: "Your presence is our gift",
     buzon: "If you'd like to give me a gift, there will be a mailbox at the event to receive your envelope.",
     aria: "Gift envelope",
+    amazon: "View my gift list",
+    amazonSub: "You can also choose a gift on",
   },
 } as const;
 
@@ -272,6 +276,15 @@ export default function MesaRegalos() {
 .ls-hint span{animation:ls-hint 2.4s ease-in-out infinite}
 @keyframes ls-hint{0%,100%{opacity:.62}50%{opacity:1}}
 .ls-hint:focus-visible{outline:2px solid var(--accent,#B76E79);outline-offset:2px;border-radius:6px}
+.ls-amz{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;margin:30px auto 0;padding:18px 26px 20px;max-width:320px;text-decoration:none;border-radius:20px;
+  background:linear-gradient(150deg,rgba(255,249,248,.95) 0%,rgba(244,225,227,.85) 100%);border:1px solid rgba(183,110,121,.55);
+  box-shadow:0 0 0 1px rgba(255,255,255,.85) inset,0 0 18px rgba(217,163,170,.55),0 0 38px rgba(183,110,121,.2),0 14px 30px -16px rgba(110,53,64,.4);
+  touch-action:manipulation;transition:transform .35s ease,box-shadow .35s ease}
+.ls-amz:active{transform:scale(.97)}
+.ls-amz small{font-family:var(--font-cormorant),serif;font-weight:600;font-size:16px;color:var(--ink-soft,#6B5357);letter-spacing:.02em}
+.ls-amz img{display:block;width:150px;height:auto}
+.ls-amz b{font-family:var(--font-cormorant),serif;font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep,#6E3540);padding-bottom:2px;border-bottom:1px solid rgba(183,110,121,.6)}
+.ls-amz:focus-visible{outline:2px solid var(--accent,#B76E79);outline-offset:3px}
 
 @media (prefers-reduced-motion:reduce){
   .ls-rain{display:none}
@@ -405,6 +418,12 @@ export default function MesaRegalos() {
         <button type="button" className="ls-hint" onClick={toggle} aria-controls="ls-content" aria-expanded={open}>
           <span>{open ? t.cerrar : t.abrir}</span>
         </button>
+        <a className="ls-amz lev" href="https://www.amazon.com/hz/wishlist/ls/1MBVISK7K66VE?ref_=wl_share" target="_blank" rel="noopener noreferrer">
+          <small>{t.amazonSub}</small>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/amazon-logo.png" alt="Amazon" width="150" height="45" />
+          <b>{t.amazon}</b>
+        </a>
       </div>
     </section>
   );
